@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Agent Research Team · Ahmed Ahed</title>
+<meta name="description" content="A supervisor that splits one question across a researcher, a document expert, an analyst and a writer.">
+<meta property="og:title" content="Multi-Agent Research Team · Ahmed Ahed">
+<meta property="og:description" content="A supervisor that splits one question across a researcher, a document expert, an analyst and a writer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=fd377ffe">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f5d50'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='%23f5f1ea' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="../index.html">Ahmed Ahed</a>
+    <nav aria-label="Main"><a href="../work.html" aria-current="page">Work</a><a href="../lab.html">Lab</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="hero hero-small wrap">
+  <p class="eyebrow"><a href="../work.html">Work</a> &middot; 10 &middot; Agents</p>
+  <h1>Multi-Agent Research Team</h1>
+  <p class="lede">A supervisor that splits one question across a researcher, a document expert, an analyst and a writer.</p>
+  <p><a class="link" href="https://github.com/koraa3322-art/ai-lab/tree/main/10-multi-agent" target="_blank" rel="noopener">Read the code on GitHub</a></p>
+</header>
+<div class="wrap"><figure class="shot"><img src="../assets/10.jpg?v=0bc0b972" alt="Screenshot of Multi-Agent Research Team" loading="lazy" width="800" height="500"></figure></div>
+<div class="wrap case">
+  <section class="case-main">
+    <h2>The problem</h2>
+    <p>Some questions need web research, company documents and calculation at the same time, which is too much for one prompt.</p>
+    <h2>How it works</h2>
+    <ol class="steps"><li>The supervisor reads the request and plans who should do what.</li><li>The researcher searches the web, the docs expert searches company files, and the analyst calculates.</li><li>The writer turns their findings into one clear answer.</li><li>Every delegation is traced, so you can see who did what.</li></ol>
+    <h2>The hard part</h2>
+    <p>The team hit the 8,000 tokens-per-minute limit. Moving the specialists to a smaller model and lowering reasoning effort made it finish reliably.</p>
+  </section>
+  <aside class="case-side">
+    <p class="eyebrow">Built with</p>
+    <ul class="stack"><li>LangGraph</li><li>LangChain</li><li>Supervisor pattern</li><li>ChromaDB</li><li>Groq</li></ul>
+  </aside>
+</div>
+<section class="wrap"><div class="demo" data-src="https://ahmed-ai-lab.streamlit.app/multi-agent?embed=true">
+  <p class="eyebrow">Try it yourself</p>
+  <p class="demo-hint"><strong>Suggestion:</strong> Ask a question that needs both the company handbook and a currency conversion.</p>
+  <button class="btn" type="button" data-start>Start the live demo</button>
+  <p class="small">The demo runs on a free server. If it has been asleep, it needs about a minute to wake up.
+  Each visitor gets a small number of free AI requests per day.
+  <a href="https://ahmed-ai-lab.streamlit.app/multi-agent" target="_blank" rel="noopener">Open in a new tab</a></p>
+  <div class="demo-frame" hidden></div>
+</div></section>
+</article>
+<nav class="pager wrap" aria-label="More projects"><a href="writer.html"><span class="small">Previous</span>Self-Reviewing Writer</a><a class="next" href="../work.html"><span class="small">Back to</span>All work</a></nav>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2 class="foot-title">If you're building something with AI,<br><em>I'd like to hear about it.</em></h2>
+    <p class="foot-links"><a href="https://github.com/koraa3322-art" rel="noopener" target="_blank">GitHub</a></p>
+    <p class="fine">&copy; 2026 Ahmed Ahed. Designed and built by hand, no templates.</p>
+  </div>
+</footer>
+<script src="../assets/site.js?v=fd377ffe" defer></script>
+</body>
+</html>

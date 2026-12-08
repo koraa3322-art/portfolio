@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV and Invoice Extractor · Ahmed Ahed</title>
+<meta name="description" content="Turns messy text into clean, validated data that other software can use straight away.">
+<meta property="og:title" content="CV and Invoice Extractor · Ahmed Ahed">
+<meta property="og:description" content="Turns messy text into clean, validated data that other software can use straight away.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=fd377ffe">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f5d50'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='%23f5f1ea' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="../index.html">Ahmed Ahed</a>
+    <nav aria-label="Main"><a href="../work.html" aria-current="page">Work</a><a href="../lab.html">Lab</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="hero hero-small wrap">
+  <p class="eyebrow"><a href="../work.html">Work</a> &middot; 06 &middot; LLM applications</p>
+  <h1>CV and Invoice Extractor</h1>
+  <p class="lede">Turns messy text into clean, validated data that other software can use straight away.</p>
+  <p><a class="link" href="https://github.com/koraa3322-art/ai-lab/tree/main/06-structured-output" target="_blank" rel="noopener">Read the code on GitHub</a></p>
+</header>
+<div class="wrap"><figure class="shot"><img src="../assets/06.jpg?v=09c131db" alt="Screenshot of CV and Invoice Extractor" loading="lazy" width="800" height="500"></figure></div>
+<div class="wrap case">
+  <section class="case-main">
+    <h2>The problem</h2>
+    <p>Free-text answers are hard for software to use. A CV or an invoice needs clean, typed fields.</p>
+    <h2>How it works</h2>
+    <ol class="steps"><li>A Pydantic schema defines exactly which fields exist and what type each one is.</li><li>A prompt template with examples tells the model how to read the document.</li><li>Structured output forces the model&#x27;s answer into the schema.</li><li>Validation and business rules check the result, for example that invoice lines add up to the total.</li></ol>
+    <h2>The hard part</h2>
+    <p>Valid data is not the same as correct data. The check that invoice lines add up catches mistakes the schema can&#x27;t see.</p>
+  </section>
+  <aside class="case-side">
+    <p class="eyebrow">Built with</p>
+    <ul class="stack"><li>LangChain</li><li>Pydantic</li><li>Prompt templates</li><li>Groq</li></ul>
+  </aside>
+</div>
+<section class="wrap"><div class="demo" data-src="https://ahmed-ai-lab.streamlit.app/extractor?embed=true">
+  <p class="eyebrow">Try it yourself</p>
+  <p class="demo-hint"><strong>Suggestion:</strong> Load the sample invoice and extract it.</p>
+  <button class="btn" type="button" data-start>Start the live demo</button>
+  <p class="small">The demo runs on a free server. If it has been asleep, it needs about a minute to wake up.
+  Each visitor gets a small number of free AI requests per day.
+  <a href="https://ahmed-ai-lab.streamlit.app/extractor" target="_blank" rel="noopener">Open in a new tab</a></p>
+  <div class="demo-frame" hidden></div>
+</div></section>
+</article>
+<nav class="pager wrap" aria-label="More projects"><a href="agent.html"><span class="small">Previous</span>Tool-Using Agent</a><a class="next" href="memory.html"><span class="small">Next</span>Assistant with Long-Term Memory</a></nav>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2 class="foot-title">If you're building something with AI,<br><em>I'd like to hear about it.</em></h2>
+    <p class="foot-links"><a href="https://github.com/koraa3322-art" rel="noopener" target="_blank">GitHub</a></p>
+    <p class="fine">&copy; 2026 Ahmed Ahed. Designed and built by hand, no templates.</p>
+  </div>
+</footer>
+<script src="../assets/site.js?v=fd377ffe" defer></script>
+</body>
+</html>

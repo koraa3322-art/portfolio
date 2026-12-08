@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streaming Chatbot · Ahmed Ahed</title>
+<meta name="description" content="A conversational assistant that answers word by word, tracks what every message costs, and never runs out of memory.">
+<meta property="og:title" content="Streaming Chatbot · Ahmed Ahed">
+<meta property="og:description" content="A conversational assistant that answers word by word, tracks what every message costs, and never runs out of memory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=fd377ffe">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f5d50'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='17' fill='%23f5f1ea' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="../index.html">Ahmed Ahed</a>
+    <nav aria-label="Main"><a href="../work.html" aria-current="page">Work</a><a href="../lab.html">Lab</a><a href="../about.html">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<article>
+<header class="hero hero-small wrap">
+  <p class="eyebrow"><a href="../work.html">Work</a> &middot; 01 &middot; LLM applications</p>
+  <h1>Streaming Chatbot</h1>
+  <p class="lede">A conversational assistant that answers word by word, tracks what every message costs, and never runs out of memory.</p>
+  <p><a class="link" href="https://github.com/koraa3322-art/ai-lab/tree/main/01-chatbot" target="_blank" rel="noopener">Read the code on GitHub</a></p>
+</header>
+<div class="wrap"><figure class="shot"><img src="../assets/01.jpg?v=112ff6c3" alt="Screenshot of Streaming Chatbot" loading="lazy" width="800" height="500"></figure></div>
+<div class="wrap case">
+  <section class="case-main">
+    <h2>The problem</h2>
+    <p>Chat apps feel slow when you wait for the whole answer, and long conversations quietly become expensive or overflow the model&#x27;s context window.</p>
+    <h2>How it works</h2>
+    <ol class="steps"><li>Keeps the conversation as a list of messages with roles: system, user and assistant.</li><li>Before each request, measures the history in tokens. If it is too long, the oldest messages are summarized and the newest six are kept word for word.</li><li>Sends the request to the model with streaming on, so the first words appear almost immediately.</li><li>Records the exact token usage the API returns and turns it into a cost in dollars.</li></ol>
+    <h2>The hard part</h2>
+    <p>The hardest part was memory, not chat. Summaries lose detail, so I only compress older messages and always keep the most recent ones exactly as they were written.</p>
+  </section>
+  <aside class="case-side">
+    <p class="eyebrow">Built with</p>
+    <ul class="stack"><li>Python</li><li>Groq API</li><li>GPT-OSS</li><li>tiktoken</li><li>Streamlit</li></ul>
+  </aside>
+</div>
+<section class="wrap"><div class="demo" data-src="https://ahmed-ai-lab.streamlit.app/chatbot?embed=true">
+  <p class="eyebrow">Try it yourself</p>
+  <p class="demo-hint"><strong>Suggestion:</strong> Choose the “AI interview coach” persona and answer its first question.</p>
+  <button class="btn" type="button" data-start>Start the live demo</button>
+  <p class="small">The demo runs on a free server. If it has been asleep, it needs about a minute to wake up.
+  Each visitor gets a small number of free AI requests per day.
+  <a href="https://ahmed-ai-lab.streamlit.app/chatbot" target="_blank" rel="noopener">Open in a new tab</a></p>
+  <div class="demo-frame" hidden></div>
+</div></section>
+</article>
+<nav class="pager wrap" aria-label="More projects"><span></span><a class="next" href="classifier.html"><span class="small">Next</span>Sentiment Classifier Benchmark</a></nav>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2 class="foot-title">If you're building something with AI,<br><em>I'd like to hear about it.</em></h2>
+    <p class="foot-links"><a href="https://github.com/koraa3322-art" rel="noopener" target="_blank">GitHub</a></p>
+    <p class="fine">&copy; 2026 Ahmed Ahed. Designed and built by hand, no templates.</p>
+  </div>
+</footer>
+<script src="../assets/site.js?v=fd377ffe" defer></script>
+</body>
+</html>
