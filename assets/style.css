@@ -3,7 +3,7 @@
    2. Type: Newsreader (editorial serif) for headings, Instrument Sans for reading.
    3. Layout: centered wrap, generous vertical rhythm, hairline rules instead of boxes.
    4. Components: header, hero, features, path list, rows, case study, demo panel, footer.
-   5. Motion: GSAP (site.js); opacity-only fades for prefers-reduced-motion.
+   5. Motion: GSAP (site.js) for every visitor: page curtain, line reveals, image wipes, magnetic buttons.
    6. Responsive: single column under 820px; comfortable at 360px. */
 :root{
   color-scheme: light dark;
@@ -41,9 +41,11 @@ em{font-style:italic;color:var(--accent)}
 .top-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
 .mark{font:500 21px var(--serif);text-decoration:none;letter-spacing:-.01em}
 .top nav{display:flex;gap:26px;font-size:15px}
-.top nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.top nav a{position:relative;text-decoration:none;color:var(--muted);transition:color .3s}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.top nav a:hover::after,.top nav a[aria-current="page"]::after{transform:scaleX(1);transform-origin:0 50%}
 .top nav a:hover,.top nav a[aria-current="page"]{color:var(--ink)}
-.top nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
 
 /* hero */
 .hero{padding:120px 28px 96px}
@@ -52,8 +54,8 @@ em{font-style:italic;color:var(--accent)}
 .hero-small h1{font-size:clamp(36px,5vw,60px);max-width:18ch}
 .lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:62ch;margin:30px 0 0}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
-.btn{display:inline-block;font:500 15px var(--sans);padding:14px 24px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
-.btn:hover{transform:translateY(-1px)}
+.btn{display:inline-block;font:500 15px var(--sans);padding:14px 24px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;cursor:pointer;transition:background .3s,color .3s;will-change:transform}
+
 .btn-quiet{background:transparent;color:var(--ink)}
 .btn-quiet:hover{background:var(--ink);color:var(--paper)}
 .link{color:var(--accent);text-underline-offset:4px}
@@ -75,7 +77,8 @@ em{font-style:italic;color:var(--accent)}
 .feature-link:hover .more{border-color:var(--ink)}
 .shot{margin:0;border-radius:6px;overflow:hidden;border:1px solid var(--rule);background:var(--paper-2);box-shadow:0 30px 60px -40px rgb(0 0 0 / .35)}
 .shot img{display:block;width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.feature-link:hover .shot img{transform:scale(1.02)}
+.feature-link:hover .more{padding-right:10px}
+.more{transition:border-color .3s,padding .4s cubic-bezier(.2,.7,.2,1)}
 .film{background:#141412;border-color:#2e2c27}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#141412}
 .plate{margin:0;aspect-ratio:16/10;border-radius:6px;border:1px solid var(--rule);background:var(--paper-2);position:relative;display:flex;align-items:flex-end;padding:32px;overflow:hidden}
@@ -87,7 +90,8 @@ em{font-style:italic;color:var(--accent)}
 /* path */
 .path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);column-gap:56px}
 .path a{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none;transition:padding .25s}
-.path a:hover{padding-left:6px}
+.path a:hover{padding-left:14px}
+.path a{transition:padding .5s cubic-bezier(.2,.7,.2,1)}
 .pn{font:400 15px var(--serif);color:var(--muted);font-variant-numeric:tabular-nums}
 .pt{font:400 21px/1.3 var(--serif)}
 .pc{font-size:13px;color:var(--muted);text-align:right}
@@ -101,6 +105,8 @@ em{font-style:italic;color:var(--accent)}
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .row{display:grid;grid-template-columns:60px 1fr 200px;gap:24px;padding:30px 0;border-bottom:1px solid var(--rule);text-decoration:none;align-items:baseline;transition:background .25s}
 .row:hover{background:var(--paper-2)}
+.row .pt{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.row:hover .pt{transform:translateX(12px)}
 .row-main{display:flex;flex-direction:column;gap:6px}
 .row .pt{font-size:clamp(22px,2.4vw,28px)}
 .row-sum{color:var(--muted);font-size:16px;max-width:60ch}
@@ -159,11 +165,6 @@ em{font-style:italic;color:var(--accent)}
 /* motion */
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  .reveal{transform:none;transition:opacity .9s ease}
-  .shot img,.btn,.path a{transition:none}
-}
 .no-js .reveal{opacity:1;transform:none}
 /* GSAP takes over: no CSS transitions fighting the tweens. The headline waits to be split,
    but shows by itself after 2.5 s if a script never runs. */
@@ -172,6 +173,17 @@ em{font-style:italic;color:var(--accent)}
 .motion .hero h1{visibility:hidden;animation:show-title 0s 2.5s forwards}
 @keyframes show-title{to{visibility:visible}}
 .line{padding-bottom:.06em;margin-bottom:-.06em}
+/* Page curtain: hidden unless scripts run; shows itself out after 3 s if they never finish */
+.curtain{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#141412;transform:translateY(-100%);pointer-events:none}
+.motion .curtain{transform:none;animation:curtain-out 0s 3s forwards}
+@keyframes curtain-out{to{transform:translateY(-100%)}}
+.curtain-mark{font:400 clamp(28px,4vw,44px)/1 var(--serif);color:#ece7de;letter-spacing:-.01em;opacity:0}
+/* Scroll progress line under the header */
+.top{position:sticky}
+.progress{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+/* Rule lines that draw themselves (site.js animates --draw) */
+.rows,.path{position:relative}
+.rows::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--ink);transform:scaleX(var(--draw,0));transform-origin:0 50%;opacity:.5}
 
 @media (max-width:820px){
   body{font-size:16px}
