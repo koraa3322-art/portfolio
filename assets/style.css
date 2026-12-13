@@ -3,7 +3,7 @@
    2. Type: Newsreader (editorial serif) for headings, Instrument Sans for reading.
    3. Layout: centered wrap, generous vertical rhythm, hairline rules instead of boxes.
    4. Components: header, hero, features, path list, rows, case study, demo panel, footer.
-   5. Motion: gentle fade-up on scroll, disabled for prefers-reduced-motion.
+   5. Motion: GSAP (site.js); opacity-only fades for prefers-reduced-motion.
    6. Responsive: single column under 820px; comfortable at 360px. */
 :root{
   color-scheme: light dark;
@@ -159,10 +159,17 @@ em{font-style:italic;color:var(--accent)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
+  .reveal{transform:none;transition:opacity .9s ease}
   .shot img,.btn,.path a{transition:none}
 }
 .no-js .reveal{opacity:1;transform:none}
+/* GSAP takes over: no CSS transitions fighting the tweens. The headline waits to be split,
+   but shows by itself after 2.5 s if a script never runs. */
+.gsap .reveal{transition:none}
+.gsap .shot img{transition:none}
+.motion .hero h1{visibility:hidden;animation:show-title 0s 2.5s forwards}
+@keyframes show-title{to{visibility:visible}}
+.line{padding-bottom:.06em;margin-bottom:-.06em}
 
 @media (max-width:820px){
   body{font-size:16px}
