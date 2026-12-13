@@ -117,6 +117,22 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // ---------- Preview films: play only while on screen; reduced motion gets the still poster and controls ----------
+  document.querySelectorAll(".film video").forEach(function (video) {
+    if (reduce || !("IntersectionObserver" in window)) { video.controls = true; return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          if (video.preload === "none") video.preload = "auto";
+          var playing = video.play();
+          if (playing && playing.catch) playing.catch(function () { video.controls = true; });
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.35 }).observe(video);
+  });
+
   // ---------- Live demos: a demo server is only woken up when a visitor clicks "Start" ----------
   document.querySelectorAll(".demo[data-src]").forEach(function (panel) {
     var button = panel.querySelector("[data-start]");
